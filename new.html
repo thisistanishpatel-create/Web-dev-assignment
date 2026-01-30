@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Smart Event Dashboard</title>
+
+  <style>
+    h2 {
+      color: white;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #386868;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .box {
+      background: white;
+      padding: 15px;
+      margin: 10px auto;
+      width: 300px;
+      border-radius: 8px;
+    }
+
+    input, select, textarea {
+      width: 90%;
+      padding: 8px;
+      margin: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      width: 95%;
+      padding: 8px;
+      margin: 5px;
+      border: none;
+      border-radius: 5px;
+      background-color: #4CAF50;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background-color: #3e8e41;
+      transform: scale(1.03);
+    }
+
+    #events div {
+      border: 1px solid black;
+      margin: 5px;
+      padding: 8px;
+      border-radius: 6px;
+      background: #f2f2f2;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>🎯 Smart Event Dashboard</h2>
+
+<div class="box">
+  <h3>Add New Event</h3>
+
+  <input type="text" id="title" placeholder="Event Title">
+  <input type="date" id="date">
+
+  <select id="category">
+    <option>Conference</option>
+    <option>Workshop</option>
+  </select>
+
+  <input type="text" id="desc" placeholder="Description">
+
+  <button onclick="addEvent()">Add Event</button>
+</div>
+
+<div class="box">
+  <h3>My Events</h3>
+
+  <button onclick="clearEvents()">Clear All</button>
+  <button onclick="addSample()">Sample</button>
+
+  <div id="events">No events yet</div>
+</div>
+
+
+
+</div>
+
+<script>
+const eventContainer = document.getElementById("events");
+
+function addEvent() {
+  const title = document.getElementById("title").value;
+  const date = document.getElementById("date").value;
+  const category = document.getElementById("category").value;
+  const desc = document.getElementById("desc").value;
+
+  if (title.trim() === "") {
+    alert("Enter title");
+    return;
+  }
+
+  if (eventContainer.innerText === "No events yet") {
+    eventContainer.innerHTML = "";
+  }
+
+  const card = document.createElement("div");
+  card.innerText = title + " - " + date + " - " + category + " ";
+
+  const delBtn = document.createElement("button");
+  delBtn.innerText = "Delete";
+  delBtn.onclick = function () {
+    card.remove();
+  };
+
+  card.appendChild(delBtn);
+  eventContainer.appendChild(card);
+
+  
+  document.getElementById("title").value = "";
+  document.getElementById("date").value = "";
+  document.getElementById("desc").value = "";
+}
+
+function clearEvents() {
+  eventContainer.innerHTML = "No events yet";
+}
+
+function addSample() {
+  document.getElementById("title").value = "Tech Meetup";
+  document.getElementById("date").value = "2026-02-10";
+  document.getElementById("desc").value = "Coding & Networking";
+  addEvent();
+}
+
+document.getElementById("keyInput").addEventListener("keyup", function (e) {
+  document.getElementById("keyText").innerText =
+    "You Pressed: " + e.key;
+});
+</script>
+
+</body>
+</html>
